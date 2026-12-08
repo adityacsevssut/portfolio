@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
@@ -9,7 +9,7 @@ import { FaGithub } from "react-icons/fa";
 export interface Project {
   id: number;
   title: string;
-  image: string;
+  image: StaticImageData | string;
   description: string;
   tech: string[];
   demo: string;
@@ -102,18 +102,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <p className="text-sm text-[#9CA3AF] mt-1 leading-relaxed">
           {project.description}
         </p>
-
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {project.tech.map((t, i) => (
-            <span
-              key={i}
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#0A0A0A] border border-white/[0.08] font-mono text-[11px] text-[#D1D5DB]"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]/85" />
-              {t}
-            </span>
-          ))}
-        </div>
       </div>
     </motion.article>
   );

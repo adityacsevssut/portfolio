@@ -4,6 +4,8 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useEffect, useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { FolderGit2, Mail, FileText, User } from "lucide-react";
+import { AboutAdityaModal } from "./AboutAdityaModal";
 
 /* ─────────────────────────────────────────
    Blinking cursor
@@ -154,6 +156,7 @@ const Background = () => (
    Hero
 ───────────────────────────────────────── */
 export function Hero() {
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
   const { phase, greet, name, roleText, bio, bioDone } = useSequentialTypewriter();
 
   return (
@@ -238,39 +241,50 @@ export function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={phase >= 2 ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.4 }}
-            className="flex flex-wrap gap-3 justify-center md:justify-start"
+            className="flex flex-wrap gap-3.5 justify-center md:justify-start"
           >
-            <Link href="/projects">
+            <Link href="/projects" aria-label="View Projects" title="View Projects">
               <motion.span
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-block px-6 py-2.5 rounded-md text-sm font-semibold text-white"
+                whileHover={{ y: -2, scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
+                className="w-12 h-12 rounded-xl flex items-center justify-center text-white shadow-[0_0_24px_rgba(255,0,51,0.35)] hover:shadow-[0_0_32px_rgba(255,0,51,0.5)] transition-shadow"
                 style={{ background: "var(--color-primary-neon)" }}
               >
-                View Projects
+                <FolderGit2 size={20} />
               </motion.span>
             </Link>
-            <Link href="/contact">
+            <Link href="/contact" aria-label="Contact Me" title="Contact Me">
               <motion.span
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                className="inline-block px-6 py-2.5 rounded-md text-sm font-semibold"
-                style={{ border: "1px solid rgba(255,255,255,0.2)", color: "var(--color-text-primary)" }}
+                whileHover={{ y: -2, scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
+                className="w-12 h-12 rounded-xl flex items-center justify-center text-white border border-white/25 bg-white/[0.04] hover:border-white/50 hover:bg-white/[0.09] transition-all"
               >
-                Contact Me
+                <Mail size={20} />
               </motion.span>
             </Link>
             <motion.a
               href="/Aditya%20Kumar%20Nahak.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              className="px-6 py-2.5 rounded-md text-sm font-semibold"
-              style={{ border: "1px solid rgba(255,255,255,0.1)", color: "var(--color-text-secondary)" }}
+              aria-label="Resume"
+              title="Resume"
+              whileHover={{ y: -2, scale: 1.05 }}
+              whileTap={{ scale: 0.96 }}
+              className="w-12 h-12 rounded-xl flex items-center justify-center text-[#D1D5DB] border border-white/15 bg-white/[0.03] hover:text-white hover:border-white/40 hover:bg-white/[0.08] transition-all"
             >
-              Resume ↗
+              <FileText size={20} />
             </motion.a>
+            <motion.button
+              type="button"
+              onClick={() => setIsAboutOpen(true)}
+              aria-label="About Aditya"
+              title="About Aditya"
+              whileHover={{ y: -2, scale: 1.05 }}
+              whileTap={{ scale: 0.96 }}
+              className="w-12 h-12 rounded-xl flex items-center justify-center text-[#EF4444] border border-[#EF4444]/40 bg-[#EF4444]/10 hover:bg-[#EF4444]/20 hover:border-[#EF4444]/75 hover:text-white transition-all cursor-pointer"
+            >
+              <User size={20} />
+            </motion.button>
           </motion.div>
 
           {/* Stats */}
@@ -278,12 +292,12 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={phase >= 2 ? { opacity: 1 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex gap-10 mt-10 pt-8 border-t border-white/[0.06]"
+            className="flex gap-6 sm:gap-10 mt-10 pt-8 border-t border-white/[0.06]"
           >
             {[
-              { value: "15+",   label: "Projects built" },
-              { value: "500+",  label: "DSA problems"   },
-              { value: "2 yrs", label: "Experience"     },
+              { value: "13+",      label: "Projects built" },
+              { value: "400+",     label: "DSA problems"   },
+              { value: "1.5+ yrs", label: "Experience"     },
             ].map((s) => (
               <div key={s.label} className="flex flex-col gap-0.5">
                 <span className="text-2xl font-bold text-white">{s.value}</span>
@@ -332,6 +346,8 @@ export function Hero() {
         className="absolute bottom-0 left-0 right-0 h-28 pointer-events-none"
         style={{ background: "linear-gradient(to bottom, transparent, rgba(0,0,0,0.9))" }}
       />
+
+      <AboutAdityaModal isOpen={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
     </section>
   );
 }
