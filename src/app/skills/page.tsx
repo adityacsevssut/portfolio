@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Skills } from "@/components/Skills";
 import { SkillProgress } from "@/components/SkillProgress";
-import { LeetcodeDashboard } from "@/components/LeetcodeDashboard";
 
 export const metadata: Metadata = {
   title: "Skills",
-  description: "Technical skills tree, stack proficiency, and LeetCode DSA progress.",
+  description: "Technical skills tree and stack proficiency of Aditya Nahak.",
 };
 
 export default function SkillsPage() {
@@ -13,7 +12,6 @@ export default function SkillsPage() {
     <>
       <Skills />
       <SkillProgress />
-      <LeetcodeDashboard />
     </>
   );
 }

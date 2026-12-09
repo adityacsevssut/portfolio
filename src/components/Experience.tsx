@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
-import { TypewriterHeading, TypewriterWords } from "./ScrollTypewriter";
+import { TypewriterHeading } from "./ScrollTypewriter";
 
 const experience = [
   {

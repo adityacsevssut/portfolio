@@ -15,6 +15,8 @@ import myntraImg from "../../public/myntra.png";
 import todoImg from "../../public/todo.png";
 import calculatorImg from "../../public/calculator.png";
 import courseCraftImg from "../../public/photo.png";
+import dfaLockImg from "../../public/Academic/LockSystemUsingPDA/Screenshot 2026-12-09 170833.png";
+import wasteWiseImg from "../../public/Academic/wasteWise/Screenshot 2026-12-09 170556.png";
 
 type ProjectCategory = "webdev" | "gd" | "academic";
 
@@ -173,6 +175,175 @@ const projects: CategorizedProject[] = [
     github: "https://github.com/adityacsevssut",
     color: "#f43f5e",
     categories: ["webdev"],
+  },
+  {
+    id: 12,
+    title: "Smart Password Strength Checker Using DFA",
+    image: dfaLockImg,
+    description:
+      "16-state Deterministic Finite Automaton (DFA) password validator using 4-bit bitwise state transitions.",
+    tech: ["C++", "React.js", "DFA", "Theory of Computation"],
+    github: "https://github.com/adityacsevssut/prototype",
+    color: "#EF4444",
+    categories: ["academic"],
+    details: {
+      subtitle: "TOC PDA • Theory of Computation & Cybersecurity",
+      domains: [
+        "Theory of Computation",
+        "Cybersecurity",
+        "Automata Theory",
+        "Software Development",
+      ],
+      overviewPoints: [
+        "Password validation system demonstrating practical Theory of Computation concepts in real-world cybersecurity.",
+        "Checks five predefined security conditions: >= 1 uppercase letter, >= 1 lowercase letter, >= 1 numeric digit, >= 1 special character, and minimum length of 8.",
+        "Built around a 16-state Deterministic Finite Automaton (2^4) tracked through a 4-bit mask as characters are scanned one by one.",
+        "Accepts a password only when all four character categories are identified and the minimum length requirement is met.",
+      ],
+      objectivePoints: [
+        "Apply a formal Deterministic Finite Automaton (DFA) model to solve a practical password validation problem.",
+        "Demonstrate how finite automata, state transitions, and bitwise operations create a systematic and efficient validation mechanism.",
+      ],
+      howItWorksSteps: [
+        "Processes the entered password left-to-right, classifying each character into Uppercase (A–Z), Lowercase (a–z), Digit (0–9), or Special character (@, #, $, !, etc.).",
+        "Represents the 4 character rules as bits (U, L, D, S) in a 4-bit mask and updates the mask via bitwise OR on every character.",
+        "Starts at state q0 (0000) with zero categories met and moves deterministically across 16 possible states up to q15 (1111).",
+        "Reaches accepting state q15 (1111) only after all four categories (U, L, D, S) have appeared.",
+        "Maintains a separate length counter enforcing >= 8 characters; final acceptance requires state === q15 and length >= 8.",
+      ],
+      keyFeatures: [
+        "DFA-Based Validation: 16-state deterministic finite automaton validating password complexity.",
+        "Four-Bit State Representation: Binary mask tracking uppercase, lowercase, digits, and special symbols.",
+        "Character Classification: Single-pass classification for every character in the input string.",
+        "Minimum Length Validation: Enforces at least 8 characters alongside category checks.",
+        "State Transition Mechanism: Deterministic state progression updated per character encountered.",
+        "Clear Acceptance & Rejection: Outputs exact verdict based on final state and length criteria.",
+        "Linear-Time Processing: Evaluates each character once for optimal O(n) runtime.",
+      ],
+      technologies: [
+        "C++ — Core DFA validation engine, character classification, state transitions, and length check.",
+        "React.js — Interactive frontend interface for password testing and live validation display.",
+        "Deterministic Finite Automata (DFA) — Mathematical model governing state transitions.",
+        "Bitwise Operations — Bitwise OR operator updating the 4-bit requirement mask.",
+        "Theory of Computation — Practical use of formal languages and finite-state machines.",
+      ],
+      examplePoints: [
+        "Input Password: Aditya@123",
+        "Uppercase (U): A",
+        "Lowercase (L): d, i, t, y, a",
+        "Special Character (S): @",
+        "Digits (D): 1, 2, 3",
+        "Total Length: 10 characters (>= 8 satisfied)",
+        "Result: Transitions to accepting state q15 (1111) -> Accepted",
+      ],
+      metricsPoints: [
+        "Time Complexity: O(n) — each character in the password is processed exactly once.",
+        "Auxiliary Space Complexity: O(1) — uses a fixed-size 4-bit mask and capped length counter independent of input length.",
+      ],
+      learningOutcomes: [
+        "Gained practical mastery of Deterministic Finite Automata and state transition design.",
+        "Learned compact multi-condition state tracking using binary bitmasks.",
+        "Applied bitwise operations in a real-world input validation system.",
+        "Connected theoretical computation models to practical software development.",
+        "Improved algorithmic problem-solving and state-machine engineering skills.",
+      ],
+      futureEnhancements: [
+        "Add common-password detection and dictionary-based weakness checks.",
+        "Integrate verification against known breached password datasets.",
+        "Provide granular strength scoring and real-time remediation hints.",
+      ],
+    },
+  },
+  {
+    id: 13,
+    title: "WasteWise — AI Food Waste Prediction System",
+    image: wasteWiseImg,
+    description:
+      "Random Forest Regression ML pipeline predicting kitchen food waste, waste percentage, and prep insights.",
+    tech: ["Python", "Scikit-learn", "Pandas", "Random Forest", "Joblib"],
+    github: "https://github.com/adityacsevssut/wasteWiseAI",
+    color: "#10B981",
+    categories: ["academic"],
+    details: {
+      subtitle: "AI-Based Food Waste Prediction & Management System",
+      domains: [
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Predictive Analytics",
+        "Sustainability",
+        "Food Waste Management",
+      ],
+      overviewPoints: [
+        "Machine Learning solution designed to predict and reduce food wastage across restaurants, hotels, college canteens, hostels, catering services, and corporate cafeterias.",
+        "Estimates food waste (in kg) using organization type, expected customers, prepared food quantity, previous average waste, event type, meal type, food category, and day of the week.",
+        "Implements Random Forest Regression to analyze historical trends, compute expected waste percentage and remaining food, and suggest optimal prep decisions.",
+      ],
+      objectivePoints: [
+        "Predict expected food waste from historical records using supervised Machine Learning.",
+        "Analyze the relationship between expected customer demand and food preparation volume.",
+        "Identify wastage patterns across different organizations, meal periods, and events.",
+        "Compute expected waste percentage and remaining food quantity accurately.",
+        "Deliver actionable recommendations to optimize planning, lower costs, and promote sustainable food usage.",
+      ],
+      howItWorksSteps: [
+        "Dataset Collection: Gathers historical food prep and actual waste logs in food_waste.csv (organization, guests, prepared kg, previous avg waste, event, meal, category, day).",
+        "Preprocessing & Encoding: Processes records with Pandas and Scikit-learn, converting categorical features into numerical vectors using OneHotEncoder.",
+        "Feature Engineering: Creates derived features such as Food Prepared Per Customer and Previous Waste Rate to capture demand-to-prep ratios.",
+        "Random Forest Training: Trains an ensemble of Decision Trees (averaging tree predictions, e.g., 40, 45, 42, 44, 39 kg -> 42 kg) and exports food_waste_model.pkl via Joblib.",
+        "Prediction & Guidance: Loads the saved model for new inputs, retrieves prior organization average waste, predicts waste (kg), calculates waste % and remaining food, and generates planning advice.",
+      ],
+      keyFeatures: [
+        "AI-Based Waste Prediction: Estimates expected food wastage in kilograms.",
+        "Random Forest Regression: Combines multiple Decision Trees for reliable numerical predictions.",
+        "Multi-Organization Support: Built for restaurants, hotels, colleges, hostels, catering, and corporate cafeterias.",
+        "Historical Data Analysis & Auto Lookup: Automatically retrieves prior average food waste per organization.",
+        "Feature Engineering: Computes food prepared per customer and previous waste rate.",
+        "Waste % & Remaining Food Estimation: Reports expected waste share and net leftover quantity.",
+        "Recommendation Engine: Outputs actionable suggestions to cut over-preparation.",
+        "Baseline Benchmarking: Evaluates Random Forest against a DummyRegressor mean baseline using MAE and R² Score.",
+      ],
+      technologies: [
+        "Python — Core language powering data preprocessing, ML training, and prediction.",
+        "Pandas & NumPy — CSV dataset loading, cleaning, feature engineering, and numerical math.",
+        "Scikit-learn — OneHotEncoder, RandomForestRegressor, DummyRegressor baseline, and MAE / R² metrics.",
+        "Joblib — Persists and loads the trained food_waste_model.pkl model.",
+        "CSV Dataset (food_waste.csv) — Historical preparation and actual waste training records.",
+      ],
+      examplePoints: [
+        "Organization Type: Catering | Event Type: Wedding | Day: Saturday",
+        "Expected Guests: 800 | Food Prepared: 300 kg | Previous Avg Waste: 35 kg",
+        "Meal Type: Dinner | Food Category: Indian",
+        "Output: Predicts expected food waste (kg), computes waste percentage and remaining food, and provides food prep planning recommendations.",
+      ],
+      metricsTable: [
+        {
+          metric: "Mean Absolute Error (MAE)",
+          randomForest: "3.56 kg",
+          baseline: "10.78 kg",
+        },
+        {
+          metric: "R² Score",
+          randomForest: "0.837",
+          baseline: "-0.097",
+        },
+      ],
+      metricsPoints: [
+        "Random Forest achieved a lower MAE of 3.56 kg compared to 10.78 kg for the DummyRegressor mean baseline.",
+        "R² score of 0.837 indicates ~83.7% variance explained on the evaluated illustrative dataset (initial experimental benchmark, not a real-world guarantee).",
+      ],
+      learningOutcomes: [
+        "Built end-to-end supervised Machine Learning regression pipelines in Python.",
+        "Understood ensemble learning and Decision Tree averaging in Random Forest Regression.",
+        "Applied OneHotEncoder categorical encoding and engineered domain-specific ratio features.",
+        "Trained, serialized (Joblib), evaluated (MAE, R²), and compared ML models against baselines.",
+        "Applied AI and predictive analytics to solve a practical sustainability problem.",
+      ],
+      futureEnhancements: [
+        "Collect larger real-world datasets across diverse food-service organizations.",
+        "Integrate real-time demand forecasting and smart digital weighing scales.",
+        "Explore advanced ML architectures and deeper visual analytics dashboards for waste trends.",
+      ],
+    },
   },
 ];
 

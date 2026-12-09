@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Home, User, Code2, FolderGit2, Briefcase, Mail } from "lucide-react";
+import { Home, User, Code2, FolderGit2, Briefcase, Trophy, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -13,6 +13,7 @@ const navItems = [
   { name: "Skills", href: "/skills", icon: Code2 },
   { name: "Projects", href: "/projects", icon: FolderGit2 },
   { name: "Experience", href: "/experience", icon: Briefcase },
+  { name: "LeetCode", href: "/leetcode", icon: Trophy },
   { name: "Contact", href: "/contact", icon: Mail },
 ];
 
@@ -53,7 +54,7 @@ export function Navbar() {
           >
             <Link
               href="/"
-              className="text-lg sm:text-xl font-mono font-bold text-[#E5E7EB] flex items-center hover:opacity-90 transition-opacity"
+              className="text-lg sm:text-xl font-mono font-bold text-[#E5E7EB] flex items-center shrink-0 whitespace-nowrap hover:opacity-90 transition-opacity"
             >
               <span className="text-[#EF4444]">{"<"}</span>
               Aditya.Dev
@@ -62,17 +63,17 @@ export function Navbar() {
           </motion.div>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center space-x-1 lg:space-x-2 font-mono">
-            <span className="hidden lg:inline text-[#9CA3AF] mr-2">const nav = [</span>
+          <nav aria-label="Primary navigation" className="hidden md:flex flex-nowrap items-center space-x-0.5 lg:space-x-1 font-mono whitespace-nowrap">
+            <span className="hidden xl:inline text-[#9CA3AF] mr-1.5">const nav = [</span>
             {navItems.map((item, index) => {
               const isActive = isRouteActive(item.href);
               return (
-                <div key={item.name} className="relative flex items-center">
+                <div key={item.name} className="relative flex items-center shrink-0">
                   <Link
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "relative px-2.5 lg:px-3 py-2 text-xs lg:text-sm transition-colors duration-300",
+                      "relative px-2 lg:px-2.5 py-2 text-xs lg:text-sm transition-colors duration-300 whitespace-nowrap",
                       isActive ? "text-[#E5E7EB]" : "text-[#9CA3AF] hover:text-[#06B6D4]"
                     )}
                   >
@@ -98,16 +99,16 @@ export function Navbar() {
                     )}
                   </Link>
                   {index < navItems.length - 1 && (
-                    <span className="hidden lg:inline text-[#9CA3AF]">,</span>
+                    <span className="hidden xl:inline text-[#9CA3AF]">,</span>
                   )}
                 </div>
               );
             })}
-            <span className="hidden lg:inline text-[#9CA3AF] ml-2">];</span>
+            <span className="hidden xl:inline text-[#9CA3AF] ml-1.5">];</span>
           </nav>
 
           {/* Mobile current-route indicator pill */}
-          <div className="md:hidden flex items-center gap-2 font-mono text-xs text-[#9CA3AF] bg-[#0D0D0D]/90 border border-[#262626] px-3 py-1 rounded-full">
+          <div className="md:hidden shrink-0 flex items-center gap-2 font-mono text-xs text-[#9CA3AF] bg-[#0D0D0D]/90 border border-[#262626] px-3 py-1 rounded-full whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444] animate-pulse" />
             <span>{pathname === "/" ? "~/home" : `~${pathname}`}</span>
           </div>
@@ -121,7 +122,7 @@ export function Navbar() {
       >
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#EF4444]/40 to-transparent pointer-events-none" />
 
-        <div className="grid grid-cols-6 items-stretch h-16 max-w-lg mx-auto px-1">
+        <div className="flex flex-nowrap items-stretch justify-between w-full max-w-xl mx-auto h-16 px-1">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = isRouteActive(item.href);
@@ -132,7 +133,7 @@ export function Navbar() {
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "relative flex flex-col items-center justify-center gap-1 px-0.5 transition-colors duration-200 select-none active:scale-95",
+                  "relative flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 px-0.5 transition-colors duration-200 select-none active:scale-95",
                   isActive
                     ? "text-[#F8F8F8]"
                     : "text-[#9CA3AF] hover:text-[#E5E7EB]"
@@ -141,7 +142,7 @@ export function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="mobileActiveTab"
-                    className="absolute top-0 left-2 right-2 h-[2px] rounded-b-full bg-[#EF4444]"
+                    className="absolute top-0 left-1 right-1 h-[2px] rounded-b-full bg-[#EF4444]"
                     style={{
                       boxShadow: "0 2px 10px rgba(239, 68, 68, 0.9)",
                     }}
@@ -156,16 +157,16 @@ export function Navbar() {
 
                 <span
                   className={cn(
-                    "flex items-center justify-center w-9 h-7 rounded-full transition-colors duration-200",
+                    "flex items-center justify-center w-7 h-6 sm:w-8 sm:h-7 rounded-full transition-colors duration-200",
                     isActive ? "bg-[#EF4444]/15 text-[#EF4444]" : "text-current"
                   )}
                 >
-                  <Icon className="w-[18px] h-[18px]" strokeWidth={isActive ? 2.25 : 1.75} />
+                  <Icon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={isActive ? 2.25 : 1.75} />
                 </span>
 
                 <span
                   className={cn(
-                    "text-[10px] leading-none font-medium tracking-tight truncate max-w-full",
+                    "text-[9px] sm:text-[10px] leading-none font-medium tracking-[-0.02em] sm:tracking-tight truncate max-w-full",
                     isActive ? "text-white font-semibold" : "text-[#9CA3AF]"
                   )}
                 >
