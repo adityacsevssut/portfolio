@@ -4,12 +4,11 @@ import { About } from "@/components/About";
 import { Experience } from "@/components/Experience";
 import { Certifications } from "@/components/Certifications";
 import { Hobbies } from "@/components/Hobbies";
-import { Contact } from "@/components/Contact";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Developer profile, background, experience, certifications, hobbies, and contact for Aditya Nahak.",
+    "Developer profile, background, experience, certifications, and hobbies of Aditya Nahak.",
 };
 
 export default function AboutPage() {
@@ -20,7 +19,6 @@ export default function AboutPage() {
       <Experience />
       <Certifications />
       <Hobbies />
-      <Contact />
     </>
   );
 }

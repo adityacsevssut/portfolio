@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Code2, Palette, GraduationCap } from "lucide-react";
+import { Code2, Sparkles, GraduationCap } from "lucide-react";
 import { ProjectCard, type Project } from "./ProjectCard";
 import spotifyImg from "../../public/spotify.png";
 import portfolioPicImg from "../../public/portfolio pic.png";
@@ -18,7 +18,7 @@ import courseCraftImg from "../../public/photo.png";
 import dfaLockImg from "../../public/Academic/LockSystemUsingPDA/Screenshot 2026-12-09 170833.png";
 import wasteWiseImg from "../../public/Academic/wasteWise/Screenshot 2026-12-09 170556.png";
 
-type ProjectCategory = "webdev" | "gd" | "academic";
+type ProjectCategory = "webdev" | "genai" | "academic";
 
 interface CategorizedProject extends Project {
   categories: ProjectCategory[];
@@ -39,11 +39,11 @@ const categoryTabs: {
     emptyMessage: "No WebDev projects added yet.",
   },
   {
-    id: "gd",
-    label: "GD Project",
-    icon: Palette,
-    emptyCommand: "~/projects/gd $ ls",
-    emptyMessage: "Graphic Design projects showcase coming soon.",
+    id: "genai",
+    label: "Gen AI Projects",
+    icon: Sparkles,
+    emptyCommand: "~/projects/genai $ ls",
+    emptyMessage: "Gen AI projects showcase coming soon.",
   },
   {
     id: "academic",
@@ -68,9 +68,9 @@ const projects: CategorizedProject[] = [
   },
   {
     id: 2,
-    title: "Animated Portfolio",
+    title: "Portfolio",
     image: portfolioPicImg,
-    description: "Animated Portfolio Website Using Figma.",
+    description: "Portfolio Website Using Figma.",
     tech: ["HTML", "CSS", "AOS"],
     demo: "https://voluble-griffin-77d1a9.netlify.app/",
     github: "https://github.com/adityacsevssut",

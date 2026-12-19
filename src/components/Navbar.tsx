@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Home, User, Code2, FolderGit2 } from "lucide-react";
+import { Home, User, Code2, FolderGit2, Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -12,6 +12,7 @@ const navItems = [
   { name: "About", href: "/about", icon: User },
   { name: "Skills", href: "/skills", icon: Code2 },
   { name: "Projects", href: "/projects", icon: FolderGit2 },
+  { name: "Sipu", href: "/sipu", icon: Bot },
 ];
 
 export function Navbar() {
@@ -63,7 +64,7 @@ export function Navbar() {
 
           {/* Desktop Navigation */}
           <nav aria-label="Primary navigation" className="hidden md:flex flex-nowrap items-center space-x-0.5 lg:space-x-1 font-mono whitespace-nowrap">
-            <span className="hidden xl:inline text-[#9CA3AF] mr-1.5">const nav = [</span>
+            <span className="text-xs lg:text-sm text-[#9CA3AF] mr-1 lg:mr-1.5">const nav = [</span>
             {navItems.map((item, index) => {
               const isActive = isRouteActive(item.href);
               return (
@@ -72,7 +73,7 @@ export function Navbar() {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "relative px-2 lg:px-2.5 py-2 text-xs lg:text-sm transition-colors duration-300 whitespace-nowrap",
+                      "relative px-1.5 lg:px-2.5 py-2 text-xs lg:text-sm transition-colors duration-300 whitespace-nowrap",
                       isActive ? "text-[#E5E7EB]" : "text-[#9CA3AF] hover:text-[#06B6D4]"
                     )}
                   >
@@ -98,12 +99,12 @@ export function Navbar() {
                     )}
                   </Link>
                   {index < navItems.length - 1 && (
-                    <span className="hidden xl:inline text-[#9CA3AF]">,</span>
+                    <span className="text-xs lg:text-sm text-[#9CA3AF]">,</span>
                   )}
                 </div>
               );
             })}
-            <span className="hidden xl:inline text-[#9CA3AF] ml-1.5">];</span>
+            <span className="text-xs lg:text-sm text-[#9CA3AF] ml-1 lg:ml-1.5">];</span>
           </nav>
 
           {/* Mobile current-route indicator pill */}
@@ -120,9 +121,9 @@ export function Navbar() {
       {/* Floating Bottom Mobile Navigation Dock */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed inset-x-4 bottom-[max(0.875rem,env(safe-area-inset-bottom))] z-50 pointer-events-none flex justify-center"
+        className="md:hidden fixed inset-x-3 bottom-[max(0.875rem,env(safe-area-inset-bottom))] z-50 pointer-events-none flex justify-center"
       >
-        <div className="pointer-events-auto relative w-full max-w-sm rounded-full bg-[#09090B]/85 backdrop-blur-2xl border border-white/[0.12] shadow-[0_14px_40px_rgba(0,0,0,0.88),0_0_24px_rgba(239,68,68,0.14)] px-2 py-1.5">
+        <div className="pointer-events-auto relative w-full max-w-md rounded-full bg-[#09090B]/85 backdrop-blur-2xl border border-white/[0.12] shadow-[0_14px_40px_rgba(0,0,0,0.88),0_0_24px_rgba(239,68,68,0.14)] px-1.5 py-1.5">
           <div className="pointer-events-none absolute -top-px inset-x-8 h-px bg-gradient-to-r from-transparent via-[#EF4444]/60 to-transparent" />
 
           <div className="flex flex-nowrap items-center justify-between gap-1">
