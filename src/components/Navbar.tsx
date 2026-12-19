@@ -37,13 +37,15 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "sticky top-0 z-50 transition-all duration-300",
+          "sticky top-3 z-50 px-3 md:top-0 md:px-0 transition-all duration-300",
           isScrolled
-            ? "bg-[#050505]/85 backdrop-blur-md border-b border-white/[0.06] py-3.5 md:py-4"
-            : "bg-[#050505]/40 backdrop-blur-sm md:bg-transparent md:backdrop-blur-none py-4 md:py-6"
+            ? "md:bg-[#050505]/85 md:backdrop-blur-md md:border-b md:border-white/[0.06] md:py-4"
+            : "md:bg-transparent md:py-6"
         )}
       >
-        <div className="container mx-auto px-5 md:px-6 flex justify-between items-center">
+        <div className="relative mx-auto max-w-md rounded-full bg-[#09090B]/85 backdrop-blur-2xl border border-white/[0.12] shadow-[0_12px_32px_rgba(0,0,0,0.85),0_0_18px_rgba(239,68,68,0.1)] px-2 py-1.5 flex justify-between items-center md:max-w-none md:container md:rounded-none md:bg-transparent md:backdrop-blur-none md:border-0 md:shadow-none md:px-6 md:py-0">
+          <div className="md:hidden pointer-events-none absolute -top-px inset-x-8 h-px bg-gradient-to-r from-transparent via-[#EF4444]/55 to-transparent" />
+
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -51,7 +53,7 @@ export function Navbar() {
           >
             <Link
               href="/"
-              className="text-lg sm:text-xl font-mono font-bold text-[#E5E7EB] flex items-center shrink-0 whitespace-nowrap hover:opacity-90 transition-opacity"
+              className="px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] hover:border-[#EF4444]/40 text-sm sm:text-base font-mono font-bold text-[#F3F4F6] flex items-center shrink-0 whitespace-nowrap transition-colors md:p-0 md:rounded-none md:bg-transparent md:border-0 md:text-xl md:text-[#E5E7EB] md:hover:opacity-90"
             >
               <span className="text-[#EF4444]">{"<"}</span>
               Aditya.Dev
@@ -105,9 +107,12 @@ export function Navbar() {
           </nav>
 
           {/* Mobile current-route indicator pill */}
-          <div className="md:hidden shrink-0 flex items-center gap-2 font-mono text-xs text-[#9CA3AF] bg-[#0D0D0D]/90 border border-[#262626] px-3 py-1 rounded-full whitespace-nowrap">
+          <div className="md:hidden shrink-0 inline-flex items-center gap-2 font-mono text-xs font-medium text-[#E5E7EB] bg-[#EF4444]/12 border border-[#EF4444]/35 px-3.5 py-1.5 rounded-full shadow-[0_0_14px_rgba(239,68,68,0.14)] whitespace-nowrap">
             <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444] animate-pulse" />
-            <span>{pathname === "/" ? "~/home" : `~${pathname}`}</span>
+            <span>
+              <span className="text-[#EF4444]">./</span>
+              {pathname === "/" ? "home" : pathname.slice(1)}
+            </span>
           </div>
         </div>
       </header>
