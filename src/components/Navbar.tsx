@@ -15,6 +15,9 @@ const navItems = [
   { name: "Sipu", href: "/sipu", icon: Bot },
 ];
 
+const FLOATING_DOCK_CLASS =
+  "rounded-full bg-black/95 backdrop-blur-2xl border border-white/[0.12] shadow-[0_14px_40px_rgba(0,0,0,0.95),0_0_26px_rgba(239,68,68,0.18)]";
+
 export function Navbar() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -44,8 +47,13 @@ export function Navbar() {
             : "md:bg-transparent md:py-6"
         )}
       >
-        <div className="relative mx-auto max-w-md rounded-full bg-[#09090B]/85 backdrop-blur-2xl border border-white/[0.12] shadow-[0_12px_32px_rgba(0,0,0,0.85),0_0_18px_rgba(239,68,68,0.1)] px-2 py-1.5 flex justify-between items-center md:max-w-none md:container md:rounded-none md:bg-transparent md:backdrop-blur-none md:border-0 md:shadow-none md:px-6 md:py-0">
-          <div className="md:hidden pointer-events-none absolute -top-px inset-x-8 h-px bg-gradient-to-r from-transparent via-[#EF4444]/55 to-transparent" />
+        <div
+          className={cn(
+            "relative mx-auto max-w-md px-2 py-1.5 flex justify-between items-center md:max-w-none md:container md:rounded-none md:bg-transparent md:backdrop-blur-none md:border-0 md:shadow-none md:px-6 md:py-0",
+            FLOATING_DOCK_CLASS
+          )}
+        >
+          <div className="md:hidden pointer-events-none absolute -top-px inset-x-8 h-[1.5px] bg-gradient-to-r from-transparent via-[#EF4444]/85 to-transparent shadow-[0_0_12px_rgba(239,68,68,0.65)]" />
 
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -54,11 +62,11 @@ export function Navbar() {
           >
             <Link
               href="/"
-              className="px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.1] hover:border-[#EF4444]/40 text-sm sm:text-base font-mono font-bold text-[#F3F4F6] flex items-center shrink-0 whitespace-nowrap transition-colors md:p-0 md:rounded-none md:bg-transparent md:border-0 md:text-xl md:text-[#E5E7EB] md:hover:opacity-90"
+              className="px-3.5 py-1.5 rounded-full bg-[#050505] border border-white/[0.12] hover:border-[#EF4444]/55 text-[13px] sm:text-base font-bold tracking-wide text-white flex items-center shrink-0 whitespace-nowrap transition-colors md:p-0 md:rounded-none md:bg-transparent md:border-0 md:text-xl md:tracking-normal md:text-[#E5E7EB] md:hover:opacity-90"
             >
-              <span className="text-[#EF4444]">{"<"}</span>
+              <span className="text-[#EF4444] mr-0.5">{"<"}</span>
               Aditya.Dev
-              <span className="text-[#EF4444]">{"/>"}</span>
+              <span className="text-[#EF4444] ml-0.5">{"/>"}</span>
             </Link>
           </motion.div>
 
@@ -108,11 +116,11 @@ export function Navbar() {
           </nav>
 
           {/* Mobile current-route indicator pill */}
-          <div className="md:hidden shrink-0 inline-flex items-center gap-2 font-mono text-xs font-medium text-[#E5E7EB] bg-[#EF4444]/12 border border-[#EF4444]/35 px-3.5 py-1.5 rounded-full shadow-[0_0_14px_rgba(239,68,68,0.14)] whitespace-nowrap">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444] animate-pulse" />
-            <span>
-              <span className="text-[#EF4444]">./</span>
-              {pathname === "/" ? "home" : pathname.slice(1)}
+          <div className="md:hidden shrink-0 inline-flex items-center gap-2 text-[13px] font-semibold tracking-wider text-white bg-[#EF4444]/18 border border-[#EF4444]/45 shadow-[0_0_16px_rgba(239,68,68,0.28)] px-3.5 py-1.5 rounded-full whitespace-nowrap">
+            <span className="w-2 h-2 rounded-full bg-[#EF4444] animate-pulse" />
+            <span className="leading-none">
+              <span className="text-[#EF4444] font-bold mr-[3px]">./</span>
+              <span>{pathname === "/" ? "home" : pathname.slice(1)}</span>
             </span>
           </div>
         </div>
@@ -123,8 +131,13 @@ export function Navbar() {
         aria-label="Mobile navigation"
         className="md:hidden fixed inset-x-3 bottom-[max(0.875rem,env(safe-area-inset-bottom))] z-50 pointer-events-none flex justify-center"
       >
-        <div className="pointer-events-auto relative w-full max-w-md rounded-full bg-[#09090B]/85 backdrop-blur-2xl border border-white/[0.12] shadow-[0_14px_40px_rgba(0,0,0,0.88),0_0_24px_rgba(239,68,68,0.14)] px-1.5 py-1.5">
-          <div className="pointer-events-none absolute -top-px inset-x-8 h-px bg-gradient-to-r from-transparent via-[#EF4444]/60 to-transparent" />
+        <div
+          className={cn(
+            "pointer-events-auto relative w-full max-w-md px-1.5 py-1.5",
+            FLOATING_DOCK_CLASS
+          )}
+        >
+          <div className="pointer-events-none absolute -top-px inset-x-8 h-[1.5px] bg-gradient-to-r from-transparent via-[#EF4444]/85 to-transparent shadow-[0_0_12px_rgba(239,68,68,0.65)]" />
 
           <div className="flex flex-nowrap items-center justify-between gap-1">
             {navItems.map((item) => {

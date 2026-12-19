@@ -10,11 +10,16 @@ import { AboutAdityaModal } from "./AboutAdityaModal";
 /* ─────────────────────────────────────────
    Blinking cursor
 ───────────────────────────────────────── */
-const Cursor = ({ dim }: { dim?: boolean }) => (
+const Cursor = ({ dim, variant = "default" }: { dim?: boolean; variant?: "default" | "pen" }) => (
   <motion.span
-    animate={{ opacity: dim ? 0 : [1, 0] }}
-    transition={dim ? { duration: 0 } : { duration: 0.6, repeat: Infinity }}
-    className="inline-block w-[2px] h-[0.75em] bg-current ml-[2px] align-middle"
+    aria-hidden="true"
+    animate={dim ? { opacity: 0 } : variant === "pen" ? { opacity: [1, 0.2, 1] } : { opacity: [1, 0] }}
+    transition={dim ? { duration: 0 } : { duration: variant === "pen" ? 0.55 : 0.6, repeat: Infinity }}
+    className={
+      variant === "pen"
+        ? "inline-block w-[2px] h-[0.95em] -skew-x-12 bg-[#EF4444] shadow-[0_0_10px_#EF4444] ml-1 align-middle"
+        : "inline-block w-[2px] h-[0.75em] bg-current ml-[2px] align-middle"
+    }
   />
 );
 
@@ -22,11 +27,9 @@ const Cursor = ({ dim }: { dim?: boolean }) => (
    Sequential hero typewriter state machine
    phase 0 → greeting
    phase 1 → "I'm Aditya Nahak"
-   phase 2 → role typewriter (continuous)
-   phase 3 → bio
-   phase 4 → show buttons + stats
+   phase 2 → role moving strip + bio cursive writing (one-time) + buttons + stats
 ───────────────────────────────────────── */
-const greeting   = "Hello Everyone,";
+const greeting   = "Hii Everyone";
 const nameStr    = "I'm Aditya Nahak";
 const bioStr     = "I build fast, clean web applications and enjoy solving hard algorithmic problems. Currently focused on full-stack development with the MERN stack and competitive programming in C++.";
 const titles     = ["MERN Developer", "DSA Enthusiast", "ML Enthusiast"];
@@ -37,10 +40,6 @@ function useSequentialTypewriter() {
   const [name, setName]           = useState("");
   const [bio, setBio]             = useState("");
   const [bioDone, setBioDone]     = useState(false);
-  // role typewriter
-  const [roleIdx, setRoleIdx]     = useState(0);
-  const [roleText, setRoleText]   = useState("");
-  const [deleting, setDeleting]   = useState(false);
 
   // Phase 0 — greeting (one-time)
   useEffect(() => {
@@ -71,25 +70,7 @@ function useSequentialTypewriter() {
     return () => clearInterval(id);
   }, [phase]);
 
-  // Phase 2 — role (looping typewriter, runs continuously)
-  useEffect(() => {
-    if (phase < 2) return;
-    const current = titles[roleIdx];
-    const delay = !deleting && roleText === current ? 1200 : deleting ? 35 : 70;
-    const timer = setTimeout(() => {
-      if (!deleting && roleText === current) {
-        setDeleting(true);
-      } else if (deleting && roleText === "") {
-        setDeleting(false);
-        setRoleIdx(p => (p + 1) % titles.length);
-      } else {
-        setRoleText(deleting ? current.slice(0, roleText.length - 1) : current.slice(0, roleText.length + 1));
-      }
-    }, delay);
-    return () => clearTimeout(timer);
-  }, [phase, roleText, deleting, roleIdx]);
-
-  // Phase 2 — bio (one-time, comfortable reading speed)
+  // Phase 2 — bio (one-time fluid cursive writing cadence)
   useEffect(() => {
     if (phase !== 2) return;
     let i = 0;
@@ -100,11 +81,11 @@ function useSequentialTypewriter() {
         clearInterval(id);
         setBioDone(true);
       }
-    }, 32);
+    }, 24);
     return () => clearInterval(id);
   }, [phase]);
 
-  return { phase, greet, name, roleText, bio, bioDone };
+  return { phase, greet, name, bio, bioDone };
 }
 
 /* ─────────────────────────────────────────
@@ -157,7 +138,7 @@ const Background = () => (
 ───────────────────────────────────────── */
 export function Hero() {
   const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const { phase, greet, name, roleText, bio, bioDone } = useSequentialTypewriter();
+  const { phase, greet, name, bio, bioDone } = useSequentialTypewriter();
 
   return (
     <section
@@ -170,16 +151,16 @@ export function Hero() {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-8 items-center">
 
         {/* ── LEFT: sequential typewriter text ── */}
-        <div className="flex flex-col items-center md:items-start text-center md:text-left order-2 md:order-1">
+        <div className="w-full min-w-0 flex flex-col items-center md:items-start text-center md:text-left order-2 md:order-1">
 
-          {/* Phase 0 → greeting */}
-          <p className="text-base md:text-lg text-[var(--color-text-secondary)] font-normal mb-3 tracking-wide min-h-[1.6em]">
-            {greet}
-            {phase === 0 && <Cursor />}
+          {/* Phase 0 → greeting matching cursive pure white style */}
+          <p className="font-cursive font-semibold text-2xl sm:text-[28px] leading-[1.4] tracking-[0.015em] mb-2 min-h-[1.5em] text-white">
+            <span>{greet}</span>
+            {phase === 0 && <Cursor variant="pen" />}
           </p>
 
           {/* Phase 1 → name (we split "I'm " and "Aditya Nahak" for colour) */}
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.08] mb-4 min-h-[2.5em]">
+          <h1 className="whitespace-nowrap text-[clamp(1.85rem,7.2vw,2.75rem)] sm:text-5xl md:text-[34px] lg:text-[46px] xl:text-[56px] font-bold tracking-tight leading-[1.12] mb-4 min-h-[1.25em]">
             {(() => {
               const full = name;
               const split = "I'm ";
@@ -193,7 +174,6 @@ export function Hero() {
               }
               const rest = full.slice(split.length); // "Aditya Nahak"
               const aditya = "Aditya";
-              const space  = " ";
               return (
                 <>
                   <span className="text-white">{split}</span>
@@ -201,8 +181,7 @@ export function Hero() {
                     ? <span className="text-[var(--color-primary-neon)]">{rest}</span>
                     : <>
                         <span className="text-[var(--color-primary-neon)]">{aditya}</span>
-                        <br />
-                        <span className="text-white">{rest.slice(aditya.length + space.length)}</span>
+                        <span className="text-white">{rest.slice(aditya.length)}</span>
                       </>
                   }
                   {phase === 1 && <Cursor />}
@@ -211,29 +190,47 @@ export function Hero() {
             })()}
           </h1>
 
-          {/* Thin red underline — appears after name is done */}
+          {/* Phase 2 → horizontal auto-moving roles strip (right to left) */}
           <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={phase >= 2 ? { scaleX: 1, opacity: 1 } : {}}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            style={{ originX: 0 }}
-            className="h-[3px] w-16 bg-[var(--color-primary-neon)] rounded-full mb-5 self-center md:self-start"
-          />
+            initial={{ opacity: 0, y: 8 }}
+            animate={phase >= 2 ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.45 }}
+            className="role-strip-wrap relative w-full max-w-[calc(100vw-3rem)] sm:max-w-[400px] mb-5 overflow-hidden rounded-full bg-[#0B0B0E]/90 border border-white/[0.1] py-1.5 shadow-[0_6px_22px_rgba(0,0,0,0.5)]"
+            aria-label={titles.join(" • ")}
+          >
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-[#0B0B0E] to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#0B0B0E] to-transparent z-10" />
 
-          {/* Phase 2 → role typewriter */}
-          <div className="text-xl md:text-2xl font-medium mb-5 h-9 md:h-10 flex items-center text-[var(--color-text-secondary)]">
-            {phase >= 2 && (
-              <span>
-                <span className="text-[var(--color-primary-neon)]">{roleText}</span>
-                <Cursor dim={false} />
-              </span>
-            )}
-          </div>
+            <div className="role-strip-track items-center font-mono text-sm sm:text-base font-medium">
+              {[0, 1].map((dup) => (
+                <div
+                  key={dup}
+                  aria-hidden={dup === 1 || undefined}
+                  className="flex items-center shrink-0 whitespace-nowrap"
+                >
+                  {[...titles, ...titles].map((title, idx) => (
+                    <span key={`${dup}-${idx}-${title}`} className="inline-flex items-center shrink-0">
+                      <span
+                        className={
+                          idx % 2 === 0
+                            ? "text-white"
+                            : "text-[var(--color-primary-neon)]"
+                        }
+                      >
+                        {title}
+                      </span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-white/35 mx-4 shrink-0" />
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </motion.div>
 
-          {/* Phase 2 → bio typewriter (one-time) */}
-          <p className="text-[var(--color-text-secondary)] text-base leading-7 mb-8 max-w-[420px] min-h-[7rem]">
-            {bio}
-            {phase === 2 && !bioDone && <Cursor />}
+          {/* Phase 2 → bio cursive writing effect (one-time) */}
+          <p className="font-cursive font-semibold text-[22px] sm:text-[26px] leading-[1.55] tracking-[0.015em] mb-8 max-w-[460px] min-h-[7.5rem] text-white">
+            <span>{bio}</span>
+            {phase === 2 && !bioDone && <Cursor variant="pen" />}
           </p>
 
           {/* Buttons appear as bio types */}
@@ -247,7 +244,7 @@ export function Hero() {
               <motion.span
                 whileHover={{ y: -2, scale: 1.05 }}
                 whileTap={{ scale: 0.96 }}
-                className="w-12 h-12 rounded-xl flex items-center justify-center text-white shadow-[0_0_24px_rgba(255,0,51,0.35)] hover:shadow-[0_0_32px_rgba(255,0,51,0.5)] transition-shadow"
+                className="w-12 h-12 rounded-full flex items-center justify-center text-white shadow-[0_0_24px_rgba(255,0,51,0.35)] hover:shadow-[0_0_32px_rgba(255,0,51,0.5)] transition-shadow"
                 style={{ background: "var(--color-primary-neon)" }}
               >
                 <FolderGit2 size={20} />
@@ -257,7 +254,7 @@ export function Hero() {
               <motion.span
                 whileHover={{ y: -2, scale: 1.05 }}
                 whileTap={{ scale: 0.96 }}
-                className="w-12 h-12 rounded-xl flex items-center justify-center text-white border border-white/25 bg-white/[0.04] hover:border-white/50 hover:bg-white/[0.09] transition-all"
+                className="w-12 h-12 rounded-full flex items-center justify-center text-white border border-white/25 bg-white/[0.04] hover:border-white/50 hover:bg-white/[0.09] transition-all"
               >
                 <Mail size={20} />
               </motion.span>
@@ -270,7 +267,7 @@ export function Hero() {
               title="Resume"
               whileHover={{ y: -2, scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
-              className="w-12 h-12 rounded-xl flex items-center justify-center text-[#D1D5DB] border border-white/15 bg-white/[0.03] hover:text-white hover:border-white/40 hover:bg-white/[0.08] transition-all"
+              className="w-12 h-12 rounded-full flex items-center justify-center text-[#D1D5DB] border border-white/15 bg-white/[0.03] hover:text-white hover:border-white/40 hover:bg-white/[0.08] transition-all"
             >
               <FileText size={20} />
             </motion.a>
@@ -281,7 +278,7 @@ export function Hero() {
               title="About Aditya"
               whileHover={{ y: -2, scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
-              className="w-12 h-12 rounded-xl flex items-center justify-center text-[#EF4444] border border-[#EF4444]/40 bg-[#EF4444]/10 hover:bg-[#EF4444]/20 hover:border-[#EF4444]/75 hover:text-white transition-all cursor-pointer"
+              className="w-12 h-12 rounded-full flex items-center justify-center text-[#EF4444] border border-[#EF4444]/40 bg-[#EF4444]/10 hover:bg-[#EF4444]/20 hover:border-[#EF4444]/75 hover:text-white transition-all cursor-pointer"
             >
               <User size={20} />
             </motion.button>

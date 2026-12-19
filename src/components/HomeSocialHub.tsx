@@ -77,22 +77,22 @@ export function HomeSocialHub() {
                 title={item.name}
                 whileHover={{ y: -4, scale: 1.06 }}
                 whileTap={{ scale: 0.94 }}
-                className={`group relative w-11 h-11 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-[#090909]/90 backdrop-blur-xl border flex items-center justify-center overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_10px_28px_rgba(0,0,0,0.65)] transition-all duration-300 shrink-0 ${
+                className={`group relative w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-[#0A0A0D]/95 backdrop-blur-xl border flex items-center justify-center overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_22px_rgba(0,0,0,0.6)] transition-all duration-300 shrink-0 ${
                   isRed
-                    ? "border-[#EF4444]/35 hover:border-white/60 hover:shadow-[0_12px_30px_rgba(239,68,68,0.26)]"
-                    : "border-white/20 hover:border-[#EF4444]/70 hover:shadow-[0_12px_30px_rgba(255,255,255,0.14)]"
+                    ? "border-[#EF4444]/40 hover:border-white/60 hover:shadow-[0_10px_26px_rgba(239,68,68,0.28)]"
+                    : "border-white/20 hover:border-[#EF4444]/70 hover:shadow-[0_10px_26px_rgba(255,255,255,0.14)]"
                 }`}
               >
                 <span
-                  className="absolute inset-0 pointer-events-none opacity-40 group-hover:opacity-100 transition-opacity duration-300"
+                  className="absolute inset-0 rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   style={{
                     background: isRed
-                      ? "radial-gradient(circle at center, rgba(239, 68, 68, 0.24) 0%, rgba(255,255,255,0.04) 55%, transparent 75%)"
-                      : "radial-gradient(circle at center, rgba(255, 255, 255, 0.14) 0%, rgba(239,68,68,0.12) 55%, transparent 75%)",
+                      ? "radial-gradient(circle at center, rgba(239, 68, 68, 0.25) 0%, transparent 72%)"
+                      : "radial-gradient(circle at center, rgba(255, 255, 255, 0.16) 0%, transparent 72%)",
                   }}
                 />
                 <Icon
-                  className={`relative z-10 w-5 h-5 sm:w-[26px] sm:h-[26px] transition-all duration-300 group-hover:scale-110 ${
+                  className={`relative z-10 w-5 h-5 sm:w-[22px] sm:h-[22px] transition-all duration-300 group-hover:scale-110 ${
                     isRed
                       ? "text-[#EF4444] group-hover:text-white"
                       : "text-[#F8FAFC] group-hover:text-[#EF4444]"

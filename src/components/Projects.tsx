@@ -2,23 +2,17 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Code2, Sparkles, GraduationCap } from "lucide-react";
+import { Code2, Gamepad2, Layers, Sparkles, GraduationCap } from "lucide-react";
 import { ProjectCard, type Project } from "./ProjectCard";
-import spotifyImg from "../../public/spotify.png";
-import portfolioPicImg from "../../public/portfolio pic.png";
-import swiggyImg from "../../public/Swiggy.png";
-import amazonImg from "../../public/amazon.png";
 import simonSaysImg from "../../public/Screenshot 2026-12-08 194609.png";
 import guessImg from "../../public/guess.jpg";
-import janMitramImg from "../../public/Gemini_Generated_Image_6az4r76az4r76az4.png";
-import myntraImg from "../../public/myntra.png";
 import todoImg from "../../public/todo.png";
 import calculatorImg from "../../public/calculator.png";
 import courseCraftImg from "../../public/photo.png";
 import dfaLockImg from "../../public/Academic/LockSystemUsingPDA/Screenshot 2026-12-09 170833.png";
 import wasteWiseImg from "../../public/Academic/wasteWise/Screenshot 2026-12-09 170556.png";
 
-type ProjectCategory = "webdev" | "genai" | "academic";
+type ProjectCategory = "frontend" | "games" | "fullstack" | "genai" | "academic";
 
 interface CategorizedProject extends Project {
   categories: ProjectCategory[];
@@ -32,11 +26,25 @@ const categoryTabs: {
   emptyMessage: string;
 }[] = [
   {
-    id: "webdev",
-    label: "My WebDev Project",
+    id: "frontend",
+    label: "Frontend Projects",
     icon: Code2,
-    emptyCommand: "~/projects/webdev $ ls",
-    emptyMessage: "No WebDev projects added yet.",
+    emptyCommand: "~/projects/frontend $ ls",
+    emptyMessage: "No Frontend projects added yet.",
+  },
+  {
+    id: "games",
+    label: "Games",
+    icon: Gamepad2,
+    emptyCommand: "~/projects/games $ ls",
+    emptyMessage: "No Game projects added yet.",
+  },
+  {
+    id: "fullstack",
+    label: "Full Stack Projects",
+    icon: Layers,
+    emptyCommand: "~/projects/fullstack $ ls",
+    emptyMessage: "No Full Stack projects added yet.",
   },
   {
     id: "genai",
@@ -57,94 +65,6 @@ const categoryTabs: {
 const projects: CategorizedProject[] = [
   {
     id: 1,
-    title: "Spotify Web Page",
-    image: spotifyImg,
-    description: "A clone of the Spotify web interface.",
-    tech: ["HTML5", "CSS", "JS"],
-    demo: "https://adorable-palmier-999ef2.netlify.app/",
-    github: "https://github.com/adityacsevssut",
-    color: "#1DB954",
-    categories: ["webdev"],
-  },
-  {
-    id: 2,
-    title: "Portfolio",
-    image: portfolioPicImg,
-    description: "Portfolio Website Using Figma.",
-    tech: ["HTML", "CSS", "AOS"],
-    demo: "https://voluble-griffin-77d1a9.netlify.app/",
-    github: "https://github.com/adityacsevssut",
-    color: "#8b5cf6",
-    categories: ["webdev"],
-  },
-  {
-    id: 3,
-    title: "Swiggy Landing Page",
-    image: swiggyImg,
-    description: "Food delivery landing page design.",
-    tech: ["HTML5", "CSS"],
-    demo: "https://verdant-concha-e07365.netlify.app/",
-    github: "https://github.com/adityacsevssut",
-    color: "#f97316",
-    categories: ["webdev"],
-  },
-  {
-    id: 4,
-    title: "Amazon Clone",
-    image: amazonImg,
-    description: "E-commerce interface replica.",
-    tech: ["HTML5", "CSS"],
-    demo: "https://guileless-profiterole-fcff80.netlify.app/",
-    github: "https://github.com/adityacsevssut",
-    color: "#eab308",
-    categories: ["webdev"],
-  },
-  {
-    id: 5,
-    title: "Simon Says Game",
-    image: simonSaysImg,
-    description: "Classic memory game logic.",
-    tech: ["JavaScript", "DOM"],
-    demo: "https://endearing-mousse-45c3dd.netlify.app/",
-    github: "https://github.com/adityacsevssut",
-    color: "#ef4444",
-    categories: ["webdev"],
-  },
-  {
-    id: 6,
-    title: "Guess The Number",
-    image: guessImg,
-    description: "Logic based number guessing game.",
-    tech: ["JS", "Logic"],
-    demo: "https://amazing-bombolone-d15c64.netlify.app/",
-    github: "https://github.com/adityacsevssut",
-    color: "#06b6d4",
-    categories: ["webdev"],
-  },
-  {
-    id: 7,
-    title: "Jan-Mitram",
-    image: janMitramImg,
-    description: "Public issue tracking system (SIH 2025).",
-    tech: ["MERN", "React", "Node"],
-    demo: "https://prm-ninja.vercel.app/",
-    github: "https://github.com/adityacsevssut",
-    color: "#10b981",
-    categories: ["webdev"],
-  },
-  {
-    id: 8,
-    title: "Myntra Clone UI",
-    image: myntraImg,
-    description: "A clone Interface Of Myntra Web Application.",
-    tech: ["HTML", "CSS", "JS"],
-    demo: "https://myntra-ui-rose.vercel.app/",
-    github: "https://github.com/adityacsevssut",
-    color: "#d946ef",
-    categories: ["webdev"],
-  },
-  {
-    id: 9,
     title: "To-Do Manager",
     image: todoImg,
     description: "Organise Your Day With To Do Manager.",
@@ -152,10 +72,10 @@ const projects: CategorizedProject[] = [
     demo: "https://to-do-web-amber.vercel.app/",
     github: "https://github.com/adityacsevssut",
     color: "#3b82f6",
-    categories: ["webdev"],
+    categories: ["frontend"],
   },
   {
-    id: 10,
+    id: 2,
     title: "Dynamic Calculator",
     image: calculatorImg,
     description: "A Simple calculator Using Css Java Script And Html.",
@@ -163,10 +83,32 @@ const projects: CategorizedProject[] = [
     demo: "https://calculator-three-chi-76.vercel.app/",
     github: "https://github.com/adityacsevssut",
     color: "#84cc16",
-    categories: ["webdev"],
+    categories: ["frontend"],
   },
   {
-    id: 11,
+    id: 3,
+    title: "Simon Says Game",
+    image: simonSaysImg,
+    description: "Classic memory game logic.",
+    tech: ["JavaScript", "DOM"],
+    demo: "https://endearing-mousse-45c3dd.netlify.app/",
+    github: "https://github.com/adityacsevssut",
+    color: "#ef4444",
+    categories: ["games"],
+  },
+  {
+    id: 4,
+    title: "Guess The Number",
+    image: guessImg,
+    description: "Logic based number guessing game.",
+    tech: ["JS", "Logic"],
+    demo: "https://amazing-bombolone-d15c64.netlify.app/",
+    github: "https://github.com/adityacsevssut",
+    color: "#06b6d4",
+    categories: ["games"],
+  },
+  {
+    id: 5,
     title: "CourseCraft",
     description: "A comprehensive full-stack LMS platform.",
     tech: ["MongoDB", "Express.js", "React", "Node.js", "Stripe", "Clerk"],
@@ -174,7 +116,7 @@ const projects: CategorizedProject[] = [
     demo: "https://coursecraft-fs.onrender.com/",
     github: "https://github.com/adityacsevssut",
     color: "#f43f5e",
-    categories: ["webdev"],
+    categories: ["fullstack"],
   },
   {
     id: 12,
@@ -348,7 +290,7 @@ const projects: CategorizedProject[] = [
 ];
 
 export function Projects() {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("webdev");
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("frontend");
 
   const activeTab = categoryTabs.find((t) => t.id === activeCategory) ?? categoryTabs[0];
   const filteredProjects = projects.filter((project) =>

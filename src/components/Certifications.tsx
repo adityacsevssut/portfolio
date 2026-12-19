@@ -1,16 +1,9 @@
 "use client";
 
-import { useState, useEffect, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
+import { useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ChevronRight,
-  ChevronDown,
-  ExternalLink,
-  FileText,
-  X,
-} from "lucide-react";
+import { ChevronRight, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import internshipCertImg from "../../public/internship-cert.jpeg";
 import wheeltrixInternshipCertImg from "../../public/Internship Completion Certificate_page-0001.jpg";
@@ -168,160 +161,10 @@ const trieData: { name: string; children: TrieBranch[] } = {
   ],
 };
 
-const emptySubscribe = () => () => {};
-
-function CertificateDetailsModal({
-  cert,
-  isOpen,
-  onClose,
-}: {
-  cert: CertificateItem | null;
-  isOpen: boolean;
-  onClose: () => void;
-}) {
-  const isClient = useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  );
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen, onClose]);
-
-  if (!isClient) return null;
-
-  return createPortal(
-    <AnimatePresence>
-      {isOpen && cert && (
-        <motion.div
-          key="cert-details-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cert-details-title"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          onClick={onClose}
-          className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md"
-        >
-          <motion.div
-            key="cert-details-card"
-            initial={{ opacity: 0, scale: 0.95, y: 14 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#070707]/95 border border-white/15 shadow-[0_25px_90px_rgba(0,0,0,0.95),0_0_45px_rgba(255,0,51,0.14)]"
-          >
-            {/* Header Bar */}
-            <div className="sticky top-0 z-30 flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6 border-b border-white/[0.08] bg-[#090909]/95 backdrop-blur-xl">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="w-2 h-2 rounded-full bg-[#EF4444] animate-pulse shrink-0" />
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#E5E7EB] truncate">
-                  {cert.type} {"//"} Details
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close certificate details"
-                className="w-8 h-8 rounded-lg bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#9CA3AF] hover:text-white hover:border-[#EF4444]/60 hover:bg-[#EF4444]/15 transition-all cursor-pointer"
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            <div className="p-4 sm:p-6 space-y-5">
-              {/* Uncropped Certificate Image */}
-              <div className="relative w-full aspect-[7/5] rounded-xl overflow-hidden bg-[#0A0A0A] border border-white/10">
-                <Image
-                  src={cert.image}
-                  alt={cert.nodeName}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 672px"
-                  className="object-contain p-2"
-                />
-              </div>
-
-              {/* Paragraph Details */}
-              <div className="rounded-xl bg-[#0C0C0C]/90 border border-white/[0.08] p-4 sm:p-5 space-y-4">
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#EF4444] mb-1">
-                    {cert.footerText}
-                  </p>
-                  <h3
-                    id="cert-details-title"
-                    className="text-lg sm:text-xl font-bold text-white"
-                  >
-                    {cert.nodeName}
-                  </h3>
-                </div>
-
-                <p className="text-sm sm:text-base text-[#D1D5DB] leading-relaxed">
-                  &ldquo;{cert.title}&rdquo;
-                </p>
-
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {cert.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/10 font-mono text-xs text-[#D1D5DB]"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <a
-                  href={cert.link !== "#" ? cert.link : cert.publicUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#EF4444]/15 border border-[#EF4444]/40 text-xs sm:text-sm font-mono text-white hover:bg-[#EF4444] hover:border-[#EF4444] transition-all"
-                >
-                  <span>View Credential</span>
-                  <ExternalLink size={14} />
-                </a>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="px-4 py-2 rounded-lg bg-white/[0.06] border border-white/15 text-xs sm:text-sm font-medium text-white hover:bg-white/[0.12] transition-all cursor-pointer"
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>,
-    document.body
-  );
-}
-
 export function Certifications() {
   const [activeCertId, setActiveCertId] = useState<string | null>(
     certificatesData[0].id
   );
-  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
 
   const activeCert = activeCertId
     ? certificatesData.find((c) => c.id === activeCertId) ?? null
@@ -359,7 +202,7 @@ export function Certifications() {
             />
           </div>
 
-          {/* Right Side: Clean Project-Style Certificate Showcase Card */}
+          {/* Right Side: Clickable Certificate Image Only */}
           <div className="w-full lg:w-2/3">
             <AnimatePresence mode="wait">
               {activeCert && (
@@ -369,13 +212,14 @@ export function Certifications() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="group flex flex-col"
+                  className="group"
                 >
-                  {/* Clean Image Preview Only */}
-                  <button
-                    type="button"
-                    onClick={() => setIsDetailsOpen(true)}
-                    aria-label={`View details for ${activeCert.nodeName}`}
+                  <a
+                    href={credentialHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${activeCert.nodeName} certificate`}
+                    title={`Open ${activeCert.nodeName}`}
                     className="relative block w-full aspect-[7/5] rounded-2xl overflow-hidden bg-[#080808] border border-white/[0.09] group-hover:border-[#EF4444]/55 shadow-[0_12px_32px_rgba(0,0,0,0.75)] group-hover:shadow-[0_16px_40px_rgba(255,0,51,0.16)] transition-all duration-300 cursor-pointer"
                   >
                     <span className="absolute top-0 inset-x-6 h-px z-20 bg-gradient-to-r from-transparent via-[#EF4444]/75 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
@@ -386,54 +230,13 @@ export function Certifications() {
                       sizes="(max-width: 1024px) 100vw, 66vw"
                       className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                     />
-                  </button>
-
-                  {/* Title + 2 Action Buttons (Credentials & Details) */}
-                  <div className="mt-3.5 px-1 flex items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setIsDetailsOpen(true)}
-                      className="text-left text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-[#EF4444] transition-colors duration-200 leading-snug cursor-pointer"
-                    >
-                      {activeCert.nodeName}
-                    </button>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                      <a
-                        href={credentialHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Open ${activeCert.nodeName} credential`}
-                        title="Credentials"
-                        className="h-8 px-2.5 rounded-lg bg-[#0B0B0B] border border-white/[0.1] flex items-center gap-1.5 text-xs font-mono font-medium text-[#D1D5DB] hover:text-white hover:border-white/35 hover:bg-white/[0.06] transition-all duration-200"
-                      >
-                        <ExternalLink size={13} />
-                        <span>Credentials</span>
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => setIsDetailsOpen(true)}
-                        aria-label={`View ${activeCert.nodeName} details`}
-                        title="Details"
-                        className="h-8 px-2.5 rounded-lg bg-[#EF4444]/10 border border-[#EF4444]/30 flex items-center gap-1.5 text-xs font-mono font-medium text-[#EF4444] hover:bg-[#EF4444] hover:text-white hover:border-[#EF4444] transition-all duration-200 cursor-pointer"
-                      >
-                        <FileText size={12} />
-                        <span>Details</span>
-                      </button>
-                    </div>
-                  </div>
+                  </a>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
         </div>
       </div>
-
-      <CertificateDetailsModal
-        cert={activeCert}
-        isOpen={isDetailsOpen}
-        onClose={() => setIsDetailsOpen(false)}
-      />
     </section>
   );
 }

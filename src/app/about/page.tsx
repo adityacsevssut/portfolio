@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ProfileSummary } from "@/components/ProfileSummary";
 import { About } from "@/components/About";
 import { Experience } from "@/components/Experience";
 import { Certifications } from "@/components/Certifications";
@@ -14,7 +13,6 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <ProfileSummary />
       <About />
       <Experience />
       <Certifications />

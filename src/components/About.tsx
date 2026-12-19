@@ -2,154 +2,125 @@
 
 import { motion } from "framer-motion";
 
+const resumeDetails = [
+  { label: "Focus", value: "Full-Stack Web Development, DSA & UI Design" },
+  { label: "Stack", value: "React, Node.js, Express.js, MongoDB, Tailwind CSS" },
+  { label: "Languages", value: "C++, C, JavaScript, Python" },
+  { label: "Databases", value: "MongoDB, PostgreSQL, MySQL" },
+];
+
 export function About() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-      },
-    },
-  };
-
-  const lineVariants = {
-    hidden: { opacity: 0, x: -10 },
-    visible: { opacity: 1, x: 0 },
-  };
-
   return (
-    <section id="about" className="pt-16 md:pt-20 pb-10 md:pb-12 relative flex flex-col items-center justify-center px-4 md:px-6">
-      {/* Section Heading */}
+    <section
+      id="about"
+      className="scroll-mt-20 pt-10 md:pt-14 pb-16 px-4 sm:px-6 relative flex flex-col items-center justify-center"
+    >
+      {/* Classic Editorial Heading */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.4 }}
         className="text-center mb-8"
       >
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold font-mono text-white flex flex-col md:flex-row items-center justify-center gap-2 md:gap-3 leading-tight">
-          <span className="flex items-center gap-2 md:gap-3">
-            <span className="text-[var(--color-accent-purple)]">const</span>
-            <span>aboutMe</span>
+        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-white flex flex-wrap items-center justify-center gap-x-2.5 tracking-tight">
+          <span className="text-[#EF4444]">const</span>
+          <span>About</span>
+          <span className="text-[#EF4444]">=</span>
+          <span>
+            Profile(<span className="text-emerald-400">&quot;Aditya&quot;</span>);
           </span>
-          <span className="flex items-center gap-2 md:gap-3">
-            <span className="text-[var(--color-accent-cyan)]">=</span>
-            <span>require(<span className="text-green-400">"./profile"</span>);</span>
-          </span>
-        </h2>
-        <div className="mt-4 text-[#9CA3AF] font-mono text-xs sm:text-sm md:text-base">
-          {"//"} fetching developer profile data...
-        </div>
+        </h1>
+        <p className="mt-2 text-sm sm:text-base italic text-[#9CA3AF]">
+          A brief look at who I am, what I work with, and my background.
+        </p>
       </motion.div>
 
-      <div className="w-full max-w-3xl bg-[#0a0a0a]/90 backdrop-blur-xl border border-[#262626] rounded-xl shadow-[0_0_40px_rgba(0,0,0,0.5)] overflow-hidden z-10">
-
-        {/* VS Code Style Header */}
-        <div className="bg-[#121212] flex items-center border-b border-[#262626] select-none">
-          {/* Active Tab */}
-          <div className="flex items-center gap-2 px-4 py-3 bg-[#050505] border-t-2 border-t-[var(--color-accent-purple)] border-r border-r-[#262626] min-w-[140px]">
-            <span className="text-yellow-400 font-mono text-xs font-bold">{"{ }"}</span>
-            <span className="text-[#E5E7EB] font-mono text-xs">about.json</span>
+      {/* Clean Classic Resume Sheet */}
+      <motion.article
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.45, ease: "easeOut" }}
+        className="w-full max-w-3xl bg-[#0B0B0D]/95 border border-[#242429] rounded-xl px-7 py-8 sm:px-12 sm:py-10 shadow-[0_18px_50px_rgba(0,0,0,0.65)] z-10 text-[#E5E7EB]"
+      >
+        {/* Letterhead */}
+        <header className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-5">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-wide">
+              Aditya Kumar Nahak
+            </h2>
+            <p className="text-sm sm:text-base text-[#A3A3A3] mt-1">
+              Computer Science &amp; Engineering Student &bull; Full-Stack Developer
+            </p>
           </div>
-          {/* Inactive Tab */}
-          <div className="hidden md:flex items-center gap-2 px-4 py-3 text-[#9CA3AF] border-r border-r-[#262626] opacity-50 hover:opacity-100 transition-opacity cursor-default">
-            <span className="text-blue-400 font-mono text-xs font-bold">TS</span>
-            <span className="font-mono text-xs">developer.ts</span>
+          <div className="text-xs sm:text-sm text-[#9CA3AF] sm:text-right">
+            <p>VSSUT, Burla &bull; Odisha, India</p>
+            <p className="italic text-[#D1D5DB] mt-0.5">Open to Internships &amp; Collaborations</p>
           </div>
+        </header>
 
-          <div className="flex-1"></div>
+        <div className="h-px w-full bg-gradient-to-r from-[#EF4444]/65 via-[#2A2A30] to-transparent mb-7" />
 
-          {/* Window Controls (VS Code style right actions) */}
-          <div className="hidden md:flex space-x-4 px-4 text-[#9CA3AF] opacity-50">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M14 1H2c-.55 0-1 .45-1 1v12c0 .55.45 1 1 1h12c.55 0 1-.45 1-1V2c0-.55-.45-1-1-1zm-1 12H3V3h10v10z" /></svg>
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 4h10v2H3zM3 7h10v2H3zM3 10h10v2H3z" /></svg>
+        {/* Human Narrative Intro */}
+        <div className="space-y-4 text-base sm:text-[17px] leading-relaxed text-[#D1D5DB] pb-7 border-b border-[#1E1E24]">
+          <p>
+            I&apos;m a Computer Science student at{" "}
+            <span className="text-white font-semibold">VSSUT, Burla</span> (Class of 2028) who enjoys
+            turning ideas into fast, practical web applications and working through challenging
+            algorithmic problems.
+          </p>
+          <p className="text-[#B3B3B8]">
+            Most of my time goes into building full-stack projects with React, Node.js, Express, and
+            MongoDB alongside solving Data Structures and Algorithms problems in C++. I care about
+            clean code, thoughtful layout, and software that feels effortless to use.
+          </p>
+        </div>
+
+        {/* Classic Education Row */}
+        <div className="py-6 border-b border-[#1E1E24]">
+          <h3 className="text-sm uppercase tracking-[0.14em] text-[#EF4444] font-bold mb-3">
+            Education
+          </h3>
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <p className="text-base sm:text-[17px] font-bold text-white">
+              B.Tech in Computer Science &amp; Engineering
+              <span className="font-normal text-[#A3A3A3]"> &mdash; VSSUT, Burla</span>
+            </p>
+            <span className="text-sm italic text-[#9CA3AF]">Class of 2028</span>
+          </div>
+          <p className="text-sm sm:text-base text-[#A3A3A3] mt-1">
+            Current CGPA: <span className="text-white font-semibold">8.67 / 10</span>
+          </p>
+        </div>
+
+        {/* Technical Summary Rows */}
+        <div className="py-6 border-b border-[#1E1E24]">
+          <h3 className="text-sm uppercase tracking-[0.14em] text-[#EF4444] font-bold mb-3">
+            Core Skills
+          </h3>
+          <div className="space-y-2 text-sm sm:text-base">
+            {resumeDetails.map((row) => (
+              <p key={row.label} className="leading-relaxed">
+                <span className="font-bold text-white inline-block min-w-[96px]">
+                  {row.label}:
+                </span>{" "}
+                <span className="text-[#B3B3B8]">{row.value}</span>
+              </p>
+            ))}
           </div>
         </div>
 
-        {/* Card Body - Now with the new code layout */}
-        <div className="p-4 md:p-6 lg:p-8 font-mono text-sm sm:text-base md:text-lg overflow-x-auto relative bg-[#050505]">
-          
-          <motion.div
-             variants={containerVariants}
-             initial="hidden"
-             whileInView="visible"
-             viewport={{ once: true, margin: "100px 0px 0px 0px", amount: "some" }}
-             className="leading-relaxed min-w-[500px]"
-          >
-            <motion.div variants={lineVariants} className="flex gap-2 mb-4">
-               <span className="text-[#c678dd] font-bold">const</span>
-               <span className="text-[#61afef]">developer</span>
-               <span className="text-[#abb2bf]">=</span>
-               <span className="text-[#abb2bf]">{"{"}</span>
-            </motion.div>
-            
-            <div className="pl-6 md:pl-8 flex flex-col gap-1 sm:gap-2">
-              <motion.div variants={lineVariants}>
-                <span className="text-[#e06c75]">"role"</span><span className="text-[#abb2bf]">: </span>
-                <span className="text-[#98c379]">"Computer Science Student"</span><span className="text-[#abb2bf]">,</span>
-              </motion.div>
-              
-              <motion.div variants={lineVariants} className="mt-2">
-                <span className="text-[#e06c75]">"expertise"</span><span className="text-[#abb2bf]">: [</span>
-              </motion.div>
-              <motion.div variants={lineVariants} className="pl-6 text-[#98c379]">
-                "Full-Stack Development"<span className="text-[#abb2bf]">,</span>
-              </motion.div>
-              <motion.div variants={lineVariants} className="pl-6 text-[#98c379]">
-                "DSA Problem Solving"<span className="text-[#abb2bf]">,</span>
-              </motion.div>
-              <motion.div variants={lineVariants} className="pl-6 text-[#98c379]">
-                "UI Design"
-              </motion.div>
-              <motion.div variants={lineVariants}>
-                <span className="text-[#abb2bf]">],</span>
-              </motion.div>
-
-              <motion.div variants={lineVariants} className="mt-2">
-                <span className="text-[#e06c75]">"stack"</span><span className="text-[#abb2bf]">: [</span>
-              </motion.div>
-              <motion.div variants={lineVariants} className="pl-6">
-                <span className="text-[#98c379]">"Node.js"</span><span className="text-[#abb2bf]">, </span>
-                <span className="text-[#98c379]">"Express.js"</span><span className="text-[#abb2bf]">,</span>
-              </motion.div>
-              <motion.div variants={lineVariants} className="pl-6">
-                <span className="text-[#98c379]">"MongoDB"</span><span className="text-[#abb2bf]">, </span>
-                <span className="text-[#98c379]">"React"</span>
-              </motion.div>
-              <motion.div variants={lineVariants}>
-                <span className="text-[#abb2bf]">],</span>
-              </motion.div>
-
-              <motion.div variants={lineVariants} className="mt-2">
-                <span className="text-[#e06c75]">"Hobbies"</span><span className="text-[#abb2bf]">: [</span>
-              </motion.div>
-              <motion.div variants={lineVariants} className="pl-6">
-                <span className="text-[#98c379]">"Video Game"</span><span className="text-[#abb2bf]">, </span>
-                <span className="text-[#98c379]">"Coding"</span><span className="text-[#abb2bf]">,</span>
-              </motion.div>
-              <motion.div variants={lineVariants} className="pl-6">
-                <span className="text-[#98c379]">"Editing"</span><span className="text-[#abb2bf]">, </span>
-                <span className="text-[#98c379]">"Exploring New Ideas"</span>
-              </motion.div>
-              <motion.div variants={lineVariants}>
-                <span className="text-[#abb2bf]">]</span>
-              </motion.div>
-            </div>
-            
-            <motion.div variants={lineVariants} className="mt-4 text-[#abb2bf]">
-              {"};"}
-            </motion.div>
-
-            <motion.div variants={lineVariants} className="mt-8 text-[#5c6370] italic">
-              {"// Passionate about building clean,"}
-              <br />
-              {"// responsive, real-world applications."}
-            </motion.div>
-          </motion.div>
-
+        {/* Personal Interests */}
+        <div className="pt-6">
+          <h3 className="text-sm uppercase tracking-[0.14em] text-[#EF4444] font-bold mb-2">
+            Interests
+          </h3>
+          <p className="text-sm sm:text-base text-[#B3B3B8]">
+            Coding, Video Games, Video Editing, and Exploring New Ideas.
+          </p>
         </div>
-      </div>
+      </motion.article>
     </section>
   );
 }
