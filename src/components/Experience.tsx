@@ -27,7 +27,7 @@ const experience = [
 
 export function Experience() {
   return (
-    <section id="experience" className="relative pt-10 md:pt-14 pb-20 overflow-hidden">
+    <section id="experience" className="scroll-mt-20 relative pt-16 md:pt-20 pb-20 border-t border-[#262626] overflow-hidden">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <TypewriterHeading

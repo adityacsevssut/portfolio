@@ -1,11 +1,5 @@
-import type { Metadata } from "next";
-import { LeetcodeDashboard } from "@/components/LeetcodeDashboard";
-
-export const metadata: Metadata = {
-  title: "LeetCode",
-  description: "LeetCode DSA statistics, solved breakdown, contest rating, streak, and badges of Aditya Nahak.",
-};
+import { redirect } from "next/navigation";
 
 export default function LeetcodePage() {
-  return <LeetcodeDashboard />;
+  redirect("/skills#leetcode");
 }

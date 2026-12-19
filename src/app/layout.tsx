@@ -34,7 +34,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen flex flex-col text-[var(--foreground)] selection:bg-[#EF4444] selection:text-white">
         <Navbar />
-        <main className="flex-1 flex flex-col pb-24 md:pb-8">
+        <main className="flex-1 flex flex-col pb-28 md:pb-8">
           {children}
         </main>
         <ScrollToTop />

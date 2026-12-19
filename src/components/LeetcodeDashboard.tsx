@@ -25,16 +25,16 @@ export function LeetcodeDashboard() {
   };
 
   return (
-    <section id="leetcode" className="relative pt-10 md:pt-14 pb-20 overflow-hidden">
+    <section id="leetcode" className="scroll-mt-20 py-20 bg-[#0A0A0A]/50 border-t border-[#262626] relative overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         
         {/* Header */}
         <div className="flex flex-col items-center justify-center text-center mb-12 gap-5">
           <div>
-            <h1 className="text-3xl md:text-5xl font-bold font-mono text-white flex items-center justify-center gap-3">
+            <h2 className="text-3xl md:text-5xl font-bold font-mono text-white flex items-center justify-center gap-3">
               <span className="text-[#FFA116]">{"{ }"}</span>
               LeetCode
-            </h1>
+            </h2>
             <p className="text-[var(--color-text-secondary)] mt-3 font-mono text-sm md:text-base">
               {"// DSA Problem Solving & Competitions • @adityacsevssut"}
             </p>

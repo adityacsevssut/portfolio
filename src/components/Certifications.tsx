@@ -336,7 +336,7 @@ export function Certifications() {
   return (
     <section
       id="certifications"
-      className="py-20 bg-[#0A0A0A]/30 border-t border-[#262626]"
+      className="scroll-mt-20 py-20 bg-[#0A0A0A]/30 border-t border-[#262626]"
     >
       <div className="container mx-auto px-4 sm:px-6">
         <div className="text-center mb-16">

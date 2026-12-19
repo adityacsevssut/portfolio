@@ -253,7 +253,7 @@ export function Hero() {
                 <FolderGit2 size={20} />
               </motion.span>
             </Link>
-            <Link href="/contact" aria-label="Contact Me" title="Contact Me">
+            <Link href="/about#contact" aria-label="Contact Me" title="Contact Me">
               <motion.span
                 whileHover={{ y: -2, scale: 1.05 }}
                 whileTap={{ scale: 0.96 }}

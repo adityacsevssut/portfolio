@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Home, User, Code2, FolderGit2, Briefcase, Trophy, Mail } from "lucide-react";
+import { Home, User, Code2, FolderGit2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -12,9 +12,6 @@ const navItems = [
   { name: "About", href: "/about", icon: User },
   { name: "Skills", href: "/skills", icon: Code2 },
   { name: "Projects", href: "/projects", icon: FolderGit2 },
-  { name: "Experience", href: "/experience", icon: Briefcase },
-  { name: "LeetCode", href: "/leetcode", icon: Trophy },
-  { name: "Contact", href: "/contact", icon: Mail },
 ];
 
 export function Navbar() {
@@ -115,66 +112,64 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Classic Fixed Bottom Mobile Navigation Bar */}
+      {/* Floating Bottom Mobile Navigation Dock */}
       <nav
         aria-label="Mobile navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#070707]/95 backdrop-blur-xl border-t border-[#262626] shadow-[0_-8px_30px_rgba(0,0,0,0.85)] pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed inset-x-4 bottom-[max(0.875rem,env(safe-area-inset-bottom))] z-50 pointer-events-none flex justify-center"
       >
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#EF4444]/40 to-transparent pointer-events-none" />
+        <div className="pointer-events-auto relative w-full max-w-sm rounded-full bg-[#09090B]/85 backdrop-blur-2xl border border-white/[0.12] shadow-[0_14px_40px_rgba(0,0,0,0.88),0_0_24px_rgba(239,68,68,0.14)] px-2 py-1.5">
+          <div className="pointer-events-none absolute -top-px inset-x-8 h-px bg-gradient-to-r from-transparent via-[#EF4444]/60 to-transparent" />
 
-        <div className="flex flex-nowrap items-stretch justify-between w-full max-w-xl mx-auto h-16 px-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = isRouteActive(item.href);
+          <div className="flex flex-nowrap items-center justify-between gap-1">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = isRouteActive(item.href);
 
-            return (
-              <Link
-                key={item.name}
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                className={cn(
-                  "relative flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 px-0.5 transition-colors duration-200 select-none active:scale-95",
-                  isActive
-                    ? "text-[#F8F8F8]"
-                    : "text-[#9CA3AF] hover:text-[#E5E7EB]"
-                )}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="mobileActiveTab"
-                    className="absolute top-0 left-1 right-1 h-[2px] rounded-b-full bg-[#EF4444]"
-                    style={{
-                      boxShadow: "0 2px 10px rgba(239, 68, 68, 0.9)",
-                    }}
-                    initial={false}
-                    transition={{
-                      type: "spring",
-                      stiffness: 500,
-                      damping: 35,
-                    }}
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn(
+                    "relative flex-1 min-w-0 flex flex-col items-center justify-center gap-1 py-1.5 px-2 rounded-full transition-colors duration-200 select-none active:scale-95",
+                    isActive
+                      ? "text-white"
+                      : "text-[#9CA3AF] hover:text-[#E5E7EB]"
+                  )}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="mobileFloatingPill"
+                      className="absolute inset-0 rounded-full bg-[#EF4444]/18 border border-[#EF4444]/40 shadow-[0_0_16px_rgba(239,68,68,0.28)]"
+                      initial={false}
+                      transition={{
+                        type: "spring",
+                        stiffness: 460,
+                        damping: 32,
+                      }}
+                    />
+                  )}
+
+                  <Icon
+                    className={cn(
+                      "relative z-10 w-[18px] h-[18px] transition-colors duration-200",
+                      isActive ? "text-[#EF4444]" : "text-current"
+                    )}
+                    strokeWidth={isActive ? 2.25 : 1.75}
                   />
-                )}
 
-                <span
-                  className={cn(
-                    "flex items-center justify-center w-7 h-6 sm:w-8 sm:h-7 rounded-full transition-colors duration-200",
-                    isActive ? "bg-[#EF4444]/15 text-[#EF4444]" : "text-current"
-                  )}
-                >
-                  <Icon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={isActive ? 2.25 : 1.75} />
-                </span>
-
-                <span
-                  className={cn(
-                    "text-[9px] sm:text-[10px] leading-none font-medium tracking-[-0.02em] sm:tracking-tight truncate max-w-full",
-                    isActive ? "text-white font-semibold" : "text-[#9CA3AF]"
-                  )}
-                >
-                  {item.name}
-                </span>
-              </Link>
-            );
-          })}
+                  <span
+                    className={cn(
+                      "relative z-10 text-[10px] leading-none font-medium tracking-tight truncate max-w-full",
+                      isActive ? "text-white font-semibold" : "text-[#9CA3AF]"
+                    )}
+                  >
+                    {item.name}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </nav>
     </>

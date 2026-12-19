@@ -5,7 +5,7 @@ import { Send } from "lucide-react";
 
 export function Contact() {
   return (
-    <section id="contact" className="pt-10 md:pt-16 pb-16 relative overflow-hidden flex-1 flex items-center">
+    <section id="contact" className="scroll-mt-20 pt-16 md:pt-20 pb-16 border-t border-[#262626] relative overflow-hidden flex-1 flex items-center">
       <div className="container mx-auto px-6 relative z-10 flex flex-col items-center justify-center">
         <div className="text-center mb-10 md:mb-12">
           <h2 className="text-3xl md:text-5xl font-bold font-mono text-white flex flex-wrap justify-center items-center gap-x-3">
