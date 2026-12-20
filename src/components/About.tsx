@@ -32,7 +32,7 @@ export function About() {
           </span>
         </h1>
         <p className="mt-2 text-sm sm:text-base italic text-[#9CA3AF]">
-          A brief look at who I am, what I work with, and my background.
+          A brief look at who I am, what I work with, and my background
         </p>
       </motion.div>
 
@@ -45,19 +45,18 @@ export function About() {
         className="w-full max-w-3xl bg-[#0B0B0D]/95 border border-[#242429] rounded-xl px-7 py-8 sm:px-12 sm:py-10 shadow-[0_18px_50px_rgba(0,0,0,0.65)] z-10 text-[#E5E7EB]"
       >
         {/* Letterhead */}
-        <header className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-5">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-wide">
-              Aditya Kumar Nahak
-            </h2>
-            <p className="text-sm sm:text-base text-[#A3A3A3] mt-1">
-              Computer Science &amp; Engineering Student &bull; Full-Stack Developer
-            </p>
-          </div>
-          <div className="text-xs sm:text-sm text-[#9CA3AF] sm:text-right">
-            <p>VSSUT, Burla &bull; Odisha, India</p>
-            <p className="italic text-[#D1D5DB] mt-0.5">Open to Internships &amp; Collaborations</p>
-          </div>
+        <header className="pb-5 space-y-1">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-wide">
+            Aditya Kumar Nahak
+          </h2>
+          <p className="text-sm sm:text-base text-[#D1D5DB]">CSE Student</p>
+          <p className="text-sm sm:text-base text-[#A3A3A3]">MERN Stack Developer</p>
+          <p className="text-sm sm:text-base text-[#9CA3AF]">
+            VSSUT Burla, Odisha, India
+          </p>
+          <p className="text-sm sm:text-base italic text-[#EF4444] pt-0.5">
+            Open to Internships &amp; Collaborations
+          </p>
         </header>
 
         <div className="h-px w-full bg-gradient-to-r from-[#EF4444]/65 via-[#2A2A30] to-transparent mb-7" />
@@ -117,7 +116,7 @@ export function About() {
             Interests
           </h3>
           <p className="text-sm sm:text-base text-[#B3B3B8]">
-            Coding, Video Games, Video Editing, and Exploring New Ideas.
+            Coding, Video Games, Video Editing, and Exploring New Ideas
           </p>
         </div>
       </motion.article>
