@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Home, User, Code2, FolderGit2, Bot } from "lucide-react";
+import { Home, User, Code2, FolderGit2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -12,7 +12,6 @@ const navItems = [
   { name: "About", href: "/about", icon: User },
   { name: "Skills", href: "/skills", icon: Code2 },
   { name: "Projects", href: "/projects", icon: FolderGit2 },
-  { name: "Sipu", href: "/sipu", icon: Bot },
 ];
 
 const FLOATING_DOCK_CLASS =
