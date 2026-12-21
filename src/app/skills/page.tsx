@@ -5,9 +5,8 @@ import { LeetcodeDashboard } from "@/components/LeetcodeDashboard";
 import { CgpaShowcase } from "@/components/CgpaShowcase";
 
 export const metadata: Metadata = {
-  title: "Skills",
   description:
-    "Technical skills tree, stack proficiency, LeetCode DSA progress, and academic CGPA of Aditya Nahak.",
+    "Technical skills tree, stack proficiency, LeetCode DSA progress, and academic CGPA of Aditya Kumar Nahak.",
 };
 
 export default function SkillsPage() {

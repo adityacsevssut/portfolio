@@ -189,8 +189,11 @@ export async function POST(req: NextRequest) {
       let sseBuffer = "";
 
       const emitDelta = (delta: string) => {
-        const payload = JSON.stringify({ delta, model });
-        controller.enqueue(encoder.encode(`data: ${payload}\n\n`));
+        const tokens = delta.match(/\S+\s*|\s+/g) ?? [delta];
+        for (const token of tokens) {
+          const payload = JSON.stringify({ delta: token, model });
+          controller.enqueue(encoder.encode(`data: ${payload}\n\n`));
+        }
       };
 
       try {

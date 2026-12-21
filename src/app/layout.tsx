@@ -11,11 +11,8 @@ const dancingScript = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Aditya.Dev | Developer Portfolio",
-    template: "%s | Aditya.Dev",
-  },
-  description: "A futuristic algorithm visualization operating system.",
+  title: "Aditya Kumar Nahak",
+  description: "Developer portfolio of Aditya Kumar Nahak.",
 };
 
 export default function RootLayout({

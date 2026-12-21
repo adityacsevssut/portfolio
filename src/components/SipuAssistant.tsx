@@ -117,7 +117,19 @@ export function SipuAssistant() {
   const abortRef = useRef<AbortController | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const promptSliderRef = useRef<HTMLDivElement | null>(null);
+  const pendingQueueRef = useRef("");
+  const streamDoneRef = useRef(false);
+  const drainIntervalRef = useRef<number | null>(null);
   const nextIdRef = useRef(0);
+
+  const clearDrainTimer = () => {
+    if (drainIntervalRef.current !== null) {
+      window.clearInterval(drainIntervalRef.current);
+      drainIntervalRef.current = null;
+    }
+    pendingQueueRef.current = "";
+    streamDoneRef.current = false;
+  };
 
   const slidePrompts = (direction: "left" | "right") => {
     const el = promptSliderRef.current;
@@ -137,12 +149,14 @@ export function SipuAssistant() {
   useEffect(() => {
     return () => {
       abortRef.current?.abort();
+      clearDrainTimer();
     };
   }, []);
 
   const stopGeneration = () => {
     abortRef.current?.abort();
     abortRef.current = null;
+    clearDrainTimer();
     setIsStreaming(false);
   };
 
@@ -207,13 +221,25 @@ export function SipuAssistant() {
       const decoder = new TextDecoder();
       let sseBuffer = "";
 
-      const applyDelta = (delta: string) => {
-        setMessages((prev) =>
-          prev.map((m) =>
-            m.id === assistantId ? { ...m, text: m.text + delta } : m
-          )
-        );
-      };
+      clearDrainTimer();
+      drainIntervalRef.current = window.setInterval(() => {
+        const queued = pendingQueueRef.current;
+        if (queued.length > 0) {
+          const step = queued.length > 120 ? 6 : queued.length > 40 ? 3 : 2;
+          const chunk = queued.slice(0, step);
+          pendingQueueRef.current = queued.slice(step);
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === assistantId ? { ...m, text: m.text + chunk } : m
+            )
+          );
+          return;
+        }
+        if (streamDoneRef.current) {
+          clearDrainTimer();
+          setIsStreaming(false);
+        }
+      }, 16);
 
       while (true) {
         const { done, value } = await reader.read();
@@ -238,7 +264,7 @@ export function SipuAssistant() {
               throw new Error(parsed.error);
             }
             if (parsed.delta) {
-              applyDelta(parsed.delta);
+              pendingQueueRef.current += parsed.delta;
             }
           } catch (innerErr) {
             if (innerErr instanceof SyntaxError) continue;
@@ -246,7 +272,14 @@ export function SipuAssistant() {
           }
         }
       }
+
+      streamDoneRef.current = true;
+      if (pendingQueueRef.current.length === 0) {
+        clearDrainTimer();
+        setIsStreaming(false);
+      }
     } catch (err) {
+      clearDrainTimer();
       if (err instanceof DOMException && err.name === "AbortError") {
         setMessages((prev) =>
           prev.map((m) =>
@@ -265,9 +298,9 @@ export function SipuAssistant() {
           prev.filter((m) => m.id !== assistantId || m.text.trim().length > 0)
         );
       }
+      setIsStreaming(false);
     } finally {
       abortRef.current = null;
-      setIsStreaming(false);
     }
   };
 

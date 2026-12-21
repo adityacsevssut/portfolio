@@ -5,9 +5,8 @@ import { Certifications } from "@/components/Certifications";
 import { Hobbies } from "@/components/Hobbies";
 
 export const metadata: Metadata = {
-  title: "About",
   description:
-    "Developer profile, background, experience, certifications, and hobbies of Aditya Nahak.",
+    "Developer profile, background, experience, certifications, and hobbies of Aditya Kumar Nahak.",
 };
 
 export default function AboutPage() {
