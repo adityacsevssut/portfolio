@@ -16,6 +16,8 @@ I also know how to use Canva and Adobe Express
 
 # PROJECTS
 - CourseCraft: A comprehensive full-stack MERN LMS platform — https://coursecraft-fs.onrender.com/ (unique feature: direct YouTube API integration allowing ad-free video playback; planned improvement: Gen AI video study recommendations)
+- Gen AI Projects:
+  - LearnDS — AI-powered Data Structures & Algorithms assistant providing simple explanations, code examples, and clean comparison tables — https://learnds-eight.vercel.app/
 - Games:
   - Simon Says Game — Classic memory game logic — https://endearing-mousse-45c3dd.netlify.app/
   - Guess The Number Game — Logic-based number guessing game — https://amazing-bombolone-d15c64.netlify.app/

@@ -9,6 +9,7 @@ import guessImg from "../../public/guess.jpg";
 import todoImg from "../../public/todo.png";
 import calculatorImg from "../../public/calculator.png";
 import courseCraftImg from "../../public/photo.png";
+import learnDsImg from "../../public/learnds.png";
 import dfaLockImg from "../../public/Academic/LockSystemUsingPDA/Screenshot 2026-12-09 170833.png";
 import wasteWiseImg from "../../public/Academic/wasteWise/Screenshot 2026-12-09 170556.png";
 
@@ -117,6 +118,18 @@ const projects: CategorizedProject[] = [
     github: "https://github.com/adityacsevssut",
     color: "#f43f5e",
     categories: ["fullstack"],
+  },
+  {
+    id: 6,
+    title: "LearnDS",
+    image: learnDsImg,
+    description:
+      "AI-powered Data Structures & Algorithms assistant providing simple explanations, code examples, and comparison tables.",
+    tech: ["Next.js", "Generative AI", "LLM"],
+    demo: "https://learnds-eight.vercel.app/",
+    github: "https://github.com/adityacsevssut",
+    color: "#EF4444",
+    categories: ["genai"],
   },
   {
     id: 12,
