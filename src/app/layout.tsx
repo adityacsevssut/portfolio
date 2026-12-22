@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import { Dancing_Script } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { ScrollToTop } from "@/components/ScrollToTop";
 
-const dancingScript = Dancing_Script({
+const dancingScript = localFont({
+  src: "./fonts/DancingScript-Variable.woff2",
   variable: "--font-cursive",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "400 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
