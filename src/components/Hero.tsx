@@ -3,9 +3,6 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useEffect, useState, useRef, useCallback } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { FolderGit2, Mail, FileText, User } from "lucide-react";
-import { AboutAdityaModal } from "./AboutAdityaModal";
 
 /* ─────────────────────────────────────────
    Blinking cursor
@@ -137,7 +134,6 @@ const Background = () => (
    Hero
 ───────────────────────────────────────── */
 export function Hero() {
-  const [isAboutOpen, setIsAboutOpen] = useState(false);
   const { phase, greet, name, bio, bioDone } = useSequentialTypewriter();
 
   return (
@@ -228,68 +224,17 @@ export function Hero() {
           </motion.div>
 
           {/* Phase 2 → bio cursive writing effect (one-time) */}
-          <p className="font-cursive font-semibold text-[22px] sm:text-[26px] leading-[1.55] tracking-[0.015em] mb-8 max-w-[460px] min-h-[7.5rem] text-white">
+          <p className="font-cursive font-semibold text-[22px] sm:text-[26px] leading-[1.55] tracking-[0.015em] mb-4 max-w-[460px] min-h-[7.5rem] text-white">
             <span>{bio}</span>
             {phase === 2 && !bioDone && <Cursor variant="pen" />}
           </p>
-
-          {/* Buttons appear as bio types */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={phase >= 2 ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.4 }}
-            className="flex flex-wrap gap-3.5 justify-center md:justify-start"
-          >
-            <Link href="/projects" aria-label="View Projects" title="View Projects">
-              <motion.span
-                whileHover={{ y: -2, scale: 1.05 }}
-                whileTap={{ scale: 0.96 }}
-                className="w-12 h-12 rounded-full flex items-center justify-center text-white shadow-[0_0_24px_rgba(255,0,51,0.35)] hover:shadow-[0_0_32px_rgba(255,0,51,0.5)] transition-shadow"
-                style={{ background: "var(--color-primary-neon)" }}
-              >
-                <FolderGit2 size={20} />
-              </motion.span>
-            </Link>
-            <Link href="/#contact" aria-label="Contact Me" title="Contact Me">
-              <motion.span
-                whileHover={{ y: -2, scale: 1.05 }}
-                whileTap={{ scale: 0.96 }}
-                className="w-12 h-12 rounded-full flex items-center justify-center text-white border border-white/25 bg-white/[0.04] hover:border-white/50 hover:bg-white/[0.09] transition-all"
-              >
-                <Mail size={20} />
-              </motion.span>
-            </Link>
-            <motion.a
-              href="/Aditya%20Kumar%20Nahak.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Resume"
-              title="Resume"
-              whileHover={{ y: -2, scale: 1.05 }}
-              whileTap={{ scale: 0.96 }}
-              className="w-12 h-12 rounded-full flex items-center justify-center text-[#D1D5DB] border border-white/15 bg-white/[0.03] hover:text-white hover:border-white/40 hover:bg-white/[0.08] transition-all"
-            >
-              <FileText size={20} />
-            </motion.a>
-            <motion.button
-              type="button"
-              onClick={() => setIsAboutOpen(true)}
-              aria-label="About Aditya"
-              title="About Aditya"
-              whileHover={{ y: -2, scale: 1.05 }}
-              whileTap={{ scale: 0.96 }}
-              className="w-12 h-12 rounded-full flex items-center justify-center text-[#EF4444] border border-[#EF4444]/40 bg-[#EF4444]/10 hover:bg-[#EF4444]/20 hover:border-[#EF4444]/75 hover:text-white transition-all cursor-pointer"
-            >
-              <User size={20} />
-            </motion.button>
-          </motion.div>
 
           {/* Stats */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={phase >= 2 ? { opacity: 1 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex gap-6 sm:gap-10 mt-10 pt-8 border-t border-white/[0.06]"
+            className="flex gap-6 sm:gap-10 mt-6 pt-8 border-t border-white/[0.06]"
           >
             {[
               { value: "13+",      label: "Projects built" },
@@ -343,8 +288,6 @@ export function Hero() {
         className="absolute bottom-0 left-0 right-0 h-28 pointer-events-none"
         style={{ background: "linear-gradient(to bottom, transparent, rgba(0,0,0,0.9))" }}
       />
-
-      <AboutAdityaModal isOpen={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
     </section>
   );
 }
